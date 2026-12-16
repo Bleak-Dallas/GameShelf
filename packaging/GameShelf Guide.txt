@@ -1,0 +1,55 @@
+GameShelf 1.1  |  Windows x64
+
+GET STARTED
+Exit the preview using Quit in the tray. Run the MSI, then open GameShelf from
+Start. Installation is for your Windows account. The .NET runtime is included.
+If you used a preview, the same library and settings open automatically.
+
+Choose Accounts > Connect all three stores, follow the terminal prompts and
+select Sync library. You can also import a JSON file and browse offline.
+Cover settings lets you disable downloads and use only saved artwork.
+
+CHECK A PURCHASE
+Press Ctrl+K in the library, or Ctrl+Alt+G from another application while
+GameShelf runs. Type a partial title. Use Up and Down to inspect the exact
+listings, then Escape to dismiss quick search. A similar result does not
+confirm the edition. A missing match does not rule out bundles or add-ons.
+Check each store's last refresh date before buying.
+
+Use Quick search hotkey to change or disable the shortcut. Hide to tray keeps
+it available. Closing the main window or choosing Quit releases it.
+
+SYNC
+The MSI includes PowerShell, Legendary and the sync scripts. Steam asks for
+your 17-digit SteamID64 and personal key from https://steamcommunity.com/dev/apikey.
+GOG opens a browser. Paste the final redirect URL containing code= into the
+hidden terminal prompt. Follow Legendary's prompts for Epic. Keep your keys
+and redirect URLs private. Reconnect individual stores from Accounts.
+
+Existing external setups are supported. To switch to the included tools,
+choose Accounts > Connect all three stores. To return to a trusted external
+folder, choose Accounts > Use external exporter. Check for account
+changes before approving any removals. A failed or cancelled sync keeps the
+saved library. Reload reads your last manual JSON file, which can be older.
+
+BACKUP AND RECOVERY
+Quit GameShelf before copying data. Open %LOCALAPPDATA%\GameShelf in Explorer.
+Back up library.db, custom, shortcut.json, exporter.json, offline and list
+if present. Keep Accounts private. Sign in again on another computer.
+
+Before upgrading a preview database, GameShelf creates a verified SQLite copy
+under backups\before-v1-*.db. To recover, quit GameShelf and rename the current
+GameShelf data folder to a unique name so it is preserved. Restore your complete
+backup at the original location. For a database-only recovery, create an empty
+GameShelf folder and copy the desired before-v1 file into it as library.db.
+Copy custom, shortcut.json, exporter.json, offline and list from the preserved
+folder if present. Do not copy old database journal files. Reopen the app.
+If there is no backup, start with an empty folder and import your last export.
+
+UNINSTALL
+Quit GameShelf. Use Windows Settings > Apps > Installed apps > GameShelf >
+Uninstall. The installer leaves your library, settings, backups and exporter
+alone. To remove only the local GameShelf data, back it up, then remove the
+%LOCALAPPDATA%\GameShelf folder. This removes local Steam and GOG credentials
+in Accounts. The external exporter and Legendary profile remain separate.
+Uninstall does not revoke store access.

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Version>1.1.1</Version>
+    <Product>GameShelf</Product>
+    <Company>GameShelf</Company>
+    <Description>Search your Steam, GOG and Epic libraries offline</Description>
+    <ApplicationIcon>Assets/gameshelf.ico</ApplicationIcon>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms;System.Drawing" />
+    <Resource Include="Assets/*.png;Assets/gameshelf.ico"/>
+    <EmbeddedResource Include="../sync/Export-GameLibrary.ps1;../sync/Setup-GameLibrary.ps1" LogicalName="%(Filename)%(Extension)"/>
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.0" />
+    <PackageReference Include="SQLitePCLRaw.provider.winsqlite3" Version="2.1.11" />
+  </ItemGroup>
+</Project>

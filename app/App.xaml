@@ -1,0 +1,67 @@
+<Application x:Class="GameShelf.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Application.Resources>
+  <Style x:Key="AccountMenu" TargetType="ContextMenu">
+    <Setter Property="Background" Value="#1D2233"/>
+    <Setter Property="BorderBrush" Value="#585F78"/>
+    <Setter Property="Foreground" Value="#F3F4FC"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="MinWidth" Value="230"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ContextMenu">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="1" Padding="5">
+            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="AccountItem" TargetType="MenuItem">
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="MenuItem">
+                <Border x:Name="row" CornerRadius="5" Padding="13,9" Background="Transparent">
+                  <TextBlock Text="{TemplateBinding Header}" Foreground="{TemplateBinding Foreground}"/>
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="IsHighlighted" Value="True">
+                    <Setter TargetName="row" Property="Background" Value="#51437B"/>
+                    <Setter Property="Foreground" Value="White"/>
+                  </Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+          <Setter Property="Foreground" Value="#F3F4FC"/>
+  </Style>
+  <Style TargetType="TextBlock">
+    <Setter Property="Foreground" Value="#F3F4FC"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+  </Style>
+  <Style x:Key="Muted" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+    <Setter Property="Foreground" Value="#ADB3C9"/>
+    <Setter Property="FontSize" Value="13"/>
+  </Style>
+  <Style TargetType="Button">
+    <Setter Property="Foreground" Value="#F3F4FC"/>
+    <Setter Property="Background" Value="#282F42"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Padding" Value="15,10"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="surface" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}" BorderBrush="Transparent" BorderThickness="1">
+            <ContentPresenter VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="surface" Property="BorderBrush" Value="#A99DFB"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="surface" Property="BorderBrush" Value="#FFFFFF"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</Application.Resources>
+</Application>

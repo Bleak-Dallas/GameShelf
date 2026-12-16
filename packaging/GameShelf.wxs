@@ -1,0 +1,37 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="GameShelf" Manufacturer="GameShelf" Version="$(Version)" Language="1033"
+           Scope="perUser" UpgradeCode="CAB4F509-BA1B-4870-91D7-CF7D4ECD81DB">
+    <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="A newer version of GameShelf is installed."/>
+    <MediaTemplate EmbedCab="yes" CompressionLevel="medium"/>
+    <Icon Id="GameShelf.ico" SourceFile="app/Assets/gameshelf.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="GameShelf.ico"/>
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="Programs" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="GameShelf">
+          <Component Id="ApplicationFiles" Guid="BB6B1FCA-46CD-469E-BF58-C95EFDF67934">
+            <RegistryValue Root="HKCU" Key="Software\GameShelf" Name="InstalledVersion" Value="[ProductVersion]" Type="string" KeyPath="yes"/>
+            <File Id="AppExe" Source=".local/payload/GameShelf.exe" Checksum="yes"/>
+            <File Id="Guide" Source="packaging/GameShelf Guide.txt"/>
+            <File Id="Notices" Source=".local/payload/Notices.txt"/>
+            <RemoveFolder Id="RemoveInstallFolder" On="uninstall"/>
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="Menu" Name="GameShelf">
+        <Component Id="Links" Guid="74B5BAA4-9974-4999-9AA9-9A37B7CF33AF">
+          <Shortcut Id="OpenGameShelf" Name="GameShelf" Target="[#AppExe]" WorkingDirectory="INSTALLFOLDER" Icon="GameShelf.ico"/>
+          <Shortcut Id="OpenGuide" Name="GameShelf Guide" Target="[#Guide]" WorkingDirectory="INSTALLFOLDER"/>
+          <RemoveFolder Id="RemoveGameShelfMenu" On="uninstall"/>
+          <RegistryValue Root="HKCU" Key="Software\GameShelf" Name="StartMenu" Type="integer" Value="1" KeyPath="yes"/>
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="Main" Title="GameShelf" Level="1">
+      <ComponentRef Id="ApplicationFiles"/>
+      <ComponentRef Id="Links"/>
+      <ComponentGroupRef Id="SyncTools"/>
+    </Feature>
+  </Package>
+</Wix>
